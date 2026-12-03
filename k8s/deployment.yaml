@@ -1,0 +1,63 @@
+# NOTE: Ollama is NOT deployed by these manifests. The app expects an
+# Ollama server reachable at OLLAMA_HOST (default http://ollama:11434,
+# i.e. a Service named "ollama" in this namespace). Provide it separately
+# (e.g. the ollama/ollama image as its own Deployment+Service, or run the
+# docker-compose setup) and pull a small model (llama3.2:1b) into it.
+# The Chroma data here is an emptyDir: ingestion runs at pod start via
+# the init container, so the index is rebuilt from data/corpus on every
+# pod start. For persistence, replace the emptyDir with a PVC.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sec-rag
+  labels:
+    app: sec-rag
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sec-rag
+  template:
+    metadata:
+      labels:
+        app: sec-rag
+    spec:
+      initContainers:
+        - name: ingest
+          image: sec-rag:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "sec_rag.cli", "ingest"]
+          envFrom:
+            - configMapRef:
+                name: sec-rag-config
+          volumeMounts:
+            - name: chroma
+              mountPath: /data/chroma
+      containers:
+        - name: sec-rag
+          image: sec-rag:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: sec-rag-config
+          volumeMounts:
+            - name: chroma
+              mountPath: /data/chroma
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+      volumes:
+        - name: chroma
+          emptyDir: {}

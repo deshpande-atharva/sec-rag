@@ -1,0 +1,26 @@
+{
+  "alny-10k-2026-02-12.txt": {
+    "ticker": "ALNY",
+    "form": "10-K",
+    "filing_date": "2026-02-12",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1178670/000162828026007497/alny-20251231.htm"
+  },
+  "alny-10q-2026-10-29.txt": {
+    "ticker": "ALNY",
+    "form": "10-Q",
+    "filing_date": "2026-10-29",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/alny-20260930.htm"
+  },
+  "wve-10k-2026-02-26.txt": {
+    "ticker": "WVE",
+    "form": "10-K",
+    "filing_date": "2026-02-26",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1631574/000119312526073472/wve-20251231.htm"
+  },
+  "wve-10q-2026-10-27.txt": {
+    "ticker": "WVE",
+    "form": "10-Q",
+    "filing_date": "2026-10-27",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1631574/000119312526432714/wve-20260930.htm"
+  }
+}

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sec-rag-config
+data:
+  SEC_RAG_EMBED_MODEL: "sentence-transformers/all-MiniLM-L6-v2"
+  SEC_RAG_OLLAMA_MODEL: "llama3.2:1b"
+  OLLAMA_HOST: "http://ollama:11434"
+  SEC_RAG_CHROMA_DIR: "/data/chroma"
+  SEC_RAG_TOP_K: "4"

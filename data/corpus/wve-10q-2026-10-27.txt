@@ -1,0 +1,15 @@
+In preclinical studies, we have demonstrated that our PNPLA3 GalNAc-AIMer restores functional PNPLA3 protein and decreases lipid accumulation. We expect to file a clinical trial application for WVE-008 in the fourth quarter of 2026.
+Huntington’s disease (“HD”) and Duchenne muscular dystrophy (“DMD”)
+In HD, WVE-003 is our clinical-stage stereopure allele-selective oligonucleotide that incorporates our proprietary PN chemistry and is designed to selectively target rs362273, a variant of the single nucleotide polymorphism (“SNP”), “mHTT SNP3”, associated with the disease-causing mHTT mRNA transcript within the HTT gene (Iwamoto et al., MTNA). In DMD, WVE-N531 is our clinical-stage compound designed to skip exon 53 within the dystrophin gene – a therapeutic approach that would address approximately 8-10% of DMD cases. We continue partnering discussions for WVE-003 and WVE-N531.
+Discovery Pipeline
+We are advancing new targets across multiple disease areas to expand our pipeline of wholly owned programs. Our compelling preclinical data demonstrate that our oligonucleotides can distribute to various tissues and cells without complex delivery vehicles, enabling us to address a wide variety of diseases. Within RNA editing, we have demonstrated clinically that we can address monogenic diseases by correcting the disease-causing mutation, as evidenced by restoration of healthy protein function for the
+ 
+
+23
+
+ 
+
+treatment of AATD. Beyond correction, we have preclinical data demonstrating our ability to increase the stability of the mRNA transcript to upregulate protein levels. Within RNAi, we have shared preclinical data which show that our SpiNA designs enable RNAi-mediated silencing by further improving Ago2 loading and pharmacokinetics, leading to increased potency and durability compared to industry benchmarks. With our SpiNA designs, our preclinical data demonstrate we can silence targets in extra-hepatic tissues including adipose, skeletal muscle, heart, central nervous system (“CNS”), and kidney. We are utilizing a combination of human genetics and artificial intelligence (“AI”) for target discovery and oligonucleotide design, and we have initiated a number of preclinical RNA editing and RNAi programs supported by evidence from human genetics, that leverage easily accessible biomarkers, offer efficient paths to proof-of-concept in humans, and represent meaningful commercial opportunities.
+We have applied learnings from across our platform and chemistry optimization to investigate new bifunctional modalities which combine RNAi and RNA editing or dual RNAi silencing into a single oligonucleotide construct. These constructs are designed to silence multiple targets or silence one target while simultaneously editing or upregulating another distinct target. We demonstrated the ability of a single bifunctional oligonucleotide to engage in silencing and editing 
+in vivo
+ in mice using a GalNAc-conjugated oligonucleotide that is designed to edit UGP2 and silence TTR.

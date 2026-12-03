@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      SEC_RAG_OLLAMA_MODEL: llama3.2:1b
+      SEC_RAG_CHROMA_DIR: /app/data/chroma
+    volumes:
+      - chroma_data:/app/data/chroma
+    depends_on:
+      - ollama
+    # First run: ingest the corpus, then serve.
+    #   docker compose run --rm app python -m sec_rag.cli ingest
+    #   docker compose up app
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    # Pull the small model once the service is up:
+    #   docker compose exec ollama ollama pull llama3.2:1b
+
+volumes:
+  chroma_data:
+  ollama_models:
