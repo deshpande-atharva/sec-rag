@@ -38,8 +38,9 @@ here is claimed from a requirements file alone:
   `search_docs` and `ask` tools, tested through the SDK client.
 - **FastAPI** — `GET /health`, `POST /ask`; tested with TestClient.
 - **Docker** — `Dockerfile` (python:3.12-slim) + `docker-compose.yaml`
-  (app + ollama services). *Build not verified in the dev VM (no Docker
-  daemon there); see "Docker" below.*
+  (app + ollama services). Build **verified Dec 3, 2026 on Docker
+  Desktop 29.10.1**: compose stack up, `/health` 200,
+  20 chunks ingested, Ollama reachable.
 - **Kubernetes** — `k8s/` Deployment/Service/ConfigMap, YAML-validated.
   Ollama is expected to be provided separately (see `k8s/deployment.yaml`
   header note).
@@ -86,11 +87,10 @@ docker compose up app          # app on :8000
 docker compose exec ollama ollama pull llama3.2:1b
 ```
 
-Note: the Docker build was **not** verified in the dev VM used to build
-this repo (no Docker daemon available there). The Dockerfile and compose
-file are written to match the local setup (same torch CPU install, same
-env vars) but treat the first `docker compose up` as the verification
-step on a machine with Docker.
+Verified Dec 3, 2026 on Docker Desktop 29.10.1: the compose stack
+builds and runs, `GET /health` returns 200 with 20 chunks ingested
+and Ollama reachable, and a containerized `ask` retrieves the correct
+ALNY 10-K chunks.
 
 ## Kubernetes
 
