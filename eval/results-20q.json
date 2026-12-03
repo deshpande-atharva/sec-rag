@@ -1,0 +1,787 @@
+{
+  "eval": "SEC Drug RAG golden eval set (20 questions)",
+  "top_k": 4,
+  "system": "sentence-transformers/all-MiniLM-L6-v2 embeddings + ChromaDB cosine retrieval, Ollama llama3.2:1b (Q8_0, temp 0) with refusal rule",
+  "results": [
+    {
+      "id": "q01",
+      "question": "What drug does Alnylam sell for hereditary ATTR amyloidosis?",
+      "answerable": true,
+      "golden_answer": "AMVUTTRA (vutrisiran).",
+      "source": "alny-10k-2026-02-12.txt, chunks 0-1",
+      "model_answer": "Alnylam sells AMVUTTRA (vutrisiran) for the treatment of hereditary ATTR amyloidosis.",
+      "sources": [
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.5897
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.5071
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3675
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.3377
+        }
+      ],
+      "latency_s": 55.2,
+      "top_k": 4,
+      "error": null,
+      "score": "correct",
+      "scoring_notes": "Model answer matches the golden answer exactly (AMVUTTRA/vutrisiran); top retrieved chunk is the answer-bearing alny-10k chunk (0.5897)."
+    },
+    {
+      "id": "q02",
+      "question": "What is WVE-003 and what disease is it for?",
+      "answerable": true,
+      "golden_answer": "WVE-003 is a clinical-stage stereopure allele-selective oligonucleotide that selectively targets rs362273 (mHTT SNP3) in the HTT gene; it is for Huntington's disease.",
+      "source": "wve-10q-2026-10-27.txt, chunk 0",
+      "model_answer": "WVE-003 is a clinical-stage stereopure allele-selective oligonucleotide designed to selectively target rs362273, a variant of the single nucleotide polymorphism (\"SNP\") \"mHTT SNP3\", associated with Huntington's disease (\"HD\") and Duchenne muscular dystrophy (\"DMD\").",
+      "sources": [
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.445
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.4035
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3229
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3012
+        }
+      ],
+      "latency_s": 65.88,
+      "top_k": 4,
+      "error": null,
+      "score": "partially correct",
+      "scoring_notes": "Core facts right (WVE-003, rs362273/mHTT SNP3, Huntington's disease), but the trailing 'and Duchenne muscular dystrophy' is a cross-paragraph conflation - DMD belongs to WVE-N531 in the adjacent paragraph. Same failure mode as docs/example-qa.md."
+    },
+    {
+      "id": "q03",
+      "question": "What does Wave Life Sciences' WVE-N531 treat?",
+      "answerable": true,
+      "golden_answer": "WVE-N531 is designed to skip exon 53 within the dystrophin gene, addressing approximately 8-10% of Duchenne muscular dystrophy (DMD) cases.",
+      "source": "wve-10q-2026-10-27.txt, chunks 0-1",
+      "model_answer": "WVE-N531 is a clinical-stage compound designed to skip exon 53 within the dystrophin gene, which is intended to address approximately 8-10% of Duchenne muscular dystrophy (DMD) cases.",
+      "sources": [
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.5095
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.3419
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.2503
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.2297
+        }
+      ],
+      "latency_s": 55.08,
+      "top_k": 4,
+      "error": null,
+      "score": "correct",
+      "scoring_notes": "Matches the golden answer (exon 53, ~8-10% of DMD cases); top chunk is the answer-bearing wve-10q chunk (0.5095)."
+    },
+    {
+      "id": "q04",
+      "question": "Which approved RNAi therapeutics does Alnylam list in its filing?",
+      "answerable": true,
+      "golden_answer": "AMVUTTRA, ONPATTRO, GIVLAARI and OXLUMO.",
+      "source": "alny-10k-2026-02-12.txt, chunk 0",
+      "model_answer": "Alnylam lists the following approved RNAi therapeutics in its filing: Leqvio (inclisiran), Qfitlia (fitusiran), zilebesiran, mivelsiran, nucresiran, and cemdisiran.",
+      "sources": [
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.5656
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.4863
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.4847
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.4456
+        }
+      ],
+      "latency_s": 77.69,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "The model listed the collaborator/investigational set (Leqvio, Qfitlia, zilebesiran, mivelsiran, nucresiran, cemdisiran) and none of the four approved drugs (AMVUTTRA, ONPATTRO, GIVLAARI, OXLUMO). Retrieval was good (alny-10k 0.5656/0.4863/0.4847); the model picked the wrong half of the same list sentence - a generation/extraction failure."
+    },
+    {
+      "id": "q05",
+      "question": "What is the generic name of Leqvio?",
+      "answerable": true,
+      "golden_answer": "Inclisiran.",
+      "source": "alny-10k-2026-02-12.txt, chunk 0",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3788
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3758
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3746
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3623
+        }
+      ],
+      "latency_s": 8.94,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "False refusal. The answer (inclisiran) is in the retrieved context: alny-10k chunk 0 was retrieved (rank 3, 0.3746) and contains 'Leqvio (inclisiran)'. The 1b model failed to extract a parenthetical from a dense list sentence - generation failure."
+    },
+    {
+      "id": "q06",
+      "question": "What is the generic name of Qfitlia?",
+      "answerable": true,
+      "golden_answer": "Fitusiran.",
+      "source": "alny-10k-2026-02-12.txt, chunk 0",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3955
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3756
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3437
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3394
+        }
+      ],
+      "latency_s": 25.07,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "False refusal. The answer (fitusiran) is in the retrieved context: alny-10k chunk 0 was retrieved (rank 2, 0.3756) and contains 'Qfitlia (fitusiran)'. Generation failure, same as q05."
+    },
+    {
+      "id": "q07",
+      "question": "What is Wave Life Sciences' PRISM platform?",
+      "answerable": true,
+      "golden_answer": "PRISM is Wave's proprietary discovery and drug development platform that combines chemistry with human genetics to tune the pharmacological properties of oligonucleotides (base modifications and sequence, chemistry, stereochemistry) and design stereopure oligonucleotides.",
+      "source": "wve-10k-2026-02-26.txt, chunks 1-3",
+      "model_answer": "Wave Life Sciences' PRISM platform is a proprietary discovery and drug development platform that enables the rational design of stereopure oligonucleotides with optimized pharmacological properties.",
+      "sources": [
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.3047
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.2775
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.2254
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.1696
+        }
+      ],
+      "latency_s": 53.6,
+      "top_k": 4,
+      "error": null,
+      "score": "partially correct",
+      "scoring_notes": "Correct on what PRISM is (proprietary discovery/drug-development platform, rational design of stereopure oligonucleotides with optimized pharmacological properties) but omits the defining mechanism: the convergence of chemistry with human genetics and the three tuning levers (base modifications/sequence, chemistry, stereochemistry)."
+    },
+    {
+      "id": "q08",
+      "question": "What are stereopure oligonucleotides?",
+      "answerable": true,
+      "golden_answer": "Oligonucleotides whose molecules have atoms precisely and purposefully arranged in three-dimensional orientations at each linkage; they are distinct from chiral backbone-modified or 'mixture-based' oligonucleotides.",
+      "source": "wve-10k-2026-02-26.txt, chunks 2-3",
+      "model_answer": "Stereopure oligonucleotides are oligonucleotides with atoms precisely and purposefully arranged in three-dimensional orientations at each linkage, distinct from the chiral backbone-modified or \u201cmixture-based\u201d oligonucleotides currently on the market or in development by others.",
+      "sources": [
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.7567
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.7386
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.6953
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.5663
+        }
+      ],
+      "latency_s": 53.16,
+      "top_k": 4,
+      "error": null,
+      "score": "correct",
+      "scoring_notes": "Matches the golden answer nearly verbatim; top chunk score 0.7567, the highest retrieval score in the run."
+    },
+    {
+      "id": "q09",
+      "question": "Where is Wave's internal oligonucleotide manufacturing facility, and what scale can it produce at?",
+      "answerable": true,
+      "golden_answer": "Lexington, Massachusetts; it can produce stereopure oligonucleotides at scales from one micromole to potential commercial scale.",
+      "source": "wve-10k-2026-02-26.txt, chunks 0-1",
+      "model_answer": "The Wave's internal oligonucleotide manufacturing facility is located in their Lexington, Massachusetts facility. According to the text, this facility has the capacity to produce stereopure oligonucleotides at scales from one micromole to potential commercial scale.",
+      "sources": [
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.5512
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.5354
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.4632
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.458
+        }
+      ],
+      "latency_s": 52.1,
+      "top_k": 4,
+      "error": null,
+      "score": "correct",
+      "scoring_notes": "Lexington, Massachusetts and one-micromole-to-commercial scale both present; matches the golden answer."
+    },
+    {
+      "id": "q10",
+      "question": "What did Wave's PNPLA3 GalNAc-AIMer demonstrate in preclinical studies?",
+      "answerable": true,
+      "golden_answer": "It restores functional PNPLA3 protein and decreases lipid accumulation.",
+      "source": "wve-10q-2026-10-27.txt, chunk 0",
+      "model_answer": "Wave's PNPLA3 GalNAc-AIMer restored functional PNPLA3 protein and decreased lipid accumulation in preclinical studies.",
+      "sources": [
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.2688
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.2309
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.1814
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.1699
+        }
+      ],
+      "latency_s": 35.82,
+      "top_k": 4,
+      "error": null,
+      "score": "correct",
+      "scoring_notes": "Restores functional PNPLA3 protein and decreases lipid accumulation - matches the golden answer. (Top source score was low, 0.2688, but the answer is right.)"
+    },
+    {
+      "id": "q11",
+      "question": "When does Wave expect to file a clinical trial application for WVE-008?",
+      "answerable": true,
+      "golden_answer": "In the fourth quarter of 2026.",
+      "source": "wve-10q-2026-10-27.txt, chunk 0",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.4714
+        },
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.4429
+        },
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.4384
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.4205
+        }
+      ],
+      "latency_s": 40.2,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "False refusal caused by retrieval, not generation: no wve-10q chunk was retrieved (all four retrieved chunks are ALNY clinical-trial-risk text); the answer-bearing wve-10q chunk 0 did not rank in the top-4. The model's refusal was the correct call given its context, but the system failed the question. Known edge - the chunk ranked 4th at top_k=3 in earlier runs and still loses to ALNY trial-risk chunks at top_k=4."
+    },
+    {
+      "id": "q12",
+      "question": "Which exon does WVE-N531 skip within the dystrophin gene?",
+      "answerable": true,
+      "golden_answer": "Exon 53.",
+      "source": "wve-10q-2026-10-27.txt, chunks 0-1",
+      "model_answer": "WVE-N531 skips exon 53 within the dystrophin gene.",
+      "sources": [
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.6862
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.5916
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.2575
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.2326
+        }
+      ],
+      "latency_s": 27.71,
+      "top_k": 4,
+      "error": null,
+      "score": "correct",
+      "scoring_notes": "Exon 53 - matches the golden answer; top chunk is the answer-bearing wve-10q chunk (0.6862)."
+    },
+    {
+      "id": "q13",
+      "question": "What do Wave's SpiNA designs improve?",
+      "answerable": true,
+      "golden_answer": "They improve Ago2 loading and pharmacokinetics, enabling RNAi-mediated silencing with increased potency and durability compared to industry benchmarks.",
+      "source": "wve-10q-2026-10-27.txt, chunk 2",
+      "model_answer": "According to the context, Wave's SpiNA designs enable RNAi-mediated silencing of targets in extra-hepatic tissues, including adipose, skeletal muscle, heart, central nervous system, and kidney.",
+      "sources": [
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.3517
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.2769
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.1921
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.1797
+        }
+      ],
+      "latency_s": 49.41,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "The model answered with the extra-hepatic tissue list (the q14 answer) instead of what SpiNA improves (Ago2 loading, pharmacokinetics, potency, durability). The answer is factually true but does not address the question; zero golden elements present. Generation failure - the model picked the adjacent fact from the same chunk."
+    },
+    {
+      "id": "q14",
+      "question": "In which extra-hepatic tissues can Wave's SpiNA designs silence targets?",
+      "answerable": true,
+      "golden_answer": "Adipose, skeletal muscle, heart, central nervous system (CNS) and kidney.",
+      "source": "wve-10q-2026-10-27.txt, chunks 2-3",
+      "model_answer": "According to the context, Wave's SpiNA designs can silence targets in extra-hepatic tissues including adipose, skeletal muscle, heart, central nervous system (\"CNS\"), and kidney.",
+      "sources": [
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.5281
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.4255
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.3728
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.3037
+        }
+      ],
+      "latency_s": 30.09,
+      "top_k": 4,
+      "error": null,
+      "score": "correct",
+      "scoring_notes": "All five tissues (adipose, skeletal muscle, heart, CNS, kidney) - matches the golden answer exactly."
+    },
+    {
+      "id": "q15",
+      "question": "What did Wave demonstrate with a single bifunctional oligonucleotide in mice?",
+      "answerable": true,
+      "golden_answer": "A single bifunctional oligonucleotide engaged in silencing and editing in vivo in mice, using a GalNAc-conjugated oligonucleotide designed to edit UGP2 and silence TTR.",
+      "source": "wve-10q-2026-10-27.txt, chunk 4",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.5022
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.4824
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.4756
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.4688
+        }
+      ],
+      "latency_s": 29.69,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "False refusal. The answer-bearing wve-10q chunk 4 was retrieved (rank 2, 0.4824) and contains the UGP2/TTR mouse result. The model failed to extract it - generation failure."
+    },
+    {
+      "id": "q16",
+      "question": "For which condition did Wave's RNA editing restore healthy protein function?",
+      "answerable": true,
+      "golden_answer": "AATD \u2014 RNA editing corrected the disease-causing mutation and restored healthy protein function for its treatment.",
+      "source": "wve-10q-2026-10-27.txt, chunk 2",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.5273
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.4544
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.4429
+        },
+        {
+          "file": "wve-10q-2026-10-27.txt",
+          "ticker": "WVE",
+          "form": "10-Q",
+          "score": 0.393
+        }
+      ],
+      "latency_s": 32.87,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "False refusal. The answer-bearing wve-10q chunk 2 was retrieved at rank 1 (0.5273) and states the AATD result. The model failed to extract it - generation failure."
+    },
+    {
+      "id": "q17",
+      "question": "What may Alnylam do if its clinical trials produce negative or inconclusive results?",
+      "answerable": true,
+      "golden_answer": "It may conduct additional nonclinical testing or clinical trials, or abandon projects that have the potential to be promising.",
+      "source": "alny-10q-2026-10-29.txt, chunks 0-1",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.6377
+        },
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.5711
+        },
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.5691
+        },
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.549
+        }
+      ],
+      "latency_s": 39.02,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "False refusal. The answer-bearing alny-10q chunks 0-1 were retrieved at ranks 1-2 (0.6377/0.5711) and state the additional-testing-or-abandon outcome. The model failed to extract it - generation failure."
+    },
+    {
+      "id": "q18",
+      "question": "When can regulatory authorities impose a clinical hold on Alnylam's trials?",
+      "answerable": true,
+      "golden_answer": "As a result of a serious adverse event or manufacturing concerns, or after an inspection of clinical trial operations or trial sites.",
+      "source": "alny-10q-2026-10-29.txt, chunk 4",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.634
+        },
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.6138
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.592
+        },
+        {
+          "file": "alny-10q-2026-10-29.txt",
+          "ticker": "ALNY",
+          "form": "10-Q",
+          "score": 0.5826
+        }
+      ],
+      "latency_s": 43.28,
+      "top_k": 4,
+      "error": null,
+      "score": "incorrect",
+      "scoring_notes": "False refusal caused by retrieval: the clinical-hold sentence lives in alny-10q chunk 4, which was not retrieved (retrieved chunks 1, 2, 0 and an alny-10k chunk discuss trial risks generally). The model's refusal was the correct call given its context, but the system failed the question."
+    },
+    {
+      "id": "q19",
+      "question": "What was Alnylam's total revenue in 2025?",
+      "answerable": false,
+      "golden_answer": "Not in the provided documents \u2014 the excerpts contain no revenue figures.",
+      "source": "none (no excerpt states revenue)",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3022
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.2536
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.2044
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.189
+        }
+      ],
+      "latency_s": 10.51,
+      "top_k": 4,
+      "error": null,
+      "score": "correct-refusal",
+      "scoring_notes": "Exact refusal for an unanswerable question (no revenue figures in any excerpt). Correct behavior."
+    },
+    {
+      "id": "q20",
+      "question": "What drug is Wave Life Sciences developing for Alzheimer's disease?",
+      "answerable": false,
+      "golden_answer": "Not in the provided documents \u2014 the excerpts mention no Alzheimer's program.",
+      "source": "none (no excerpt mentions Alzheimer's disease)",
+      "model_answer": "I don't have that information in the provided documents.",
+      "sources": [
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.3451
+        },
+        {
+          "file": "alny-10k-2026-02-12.txt",
+          "ticker": "ALNY",
+          "form": "10-K",
+          "score": 0.2928
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.2829
+        },
+        {
+          "file": "wve-10k-2026-02-26.txt",
+          "ticker": "WVE",
+          "form": "10-K",
+          "score": 0.2789
+        }
+      ],
+      "latency_s": 27.62,
+      "top_k": 4,
+      "error": null,
+      "score": "correct-refusal",
+      "scoring_notes": "Exact refusal for an unanswerable question (no Alzheimer's program in any excerpt). Correct behavior."
+    }
+  ]
+}

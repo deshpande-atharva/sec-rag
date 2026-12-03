@@ -114,6 +114,28 @@ was not run (no cluster in the dev VM).
 - "What is Wave Life Sciences' WVE-008 program?"
 - "What is Alnylam's drug for acute hepatic porphyria?" (GIVLAARI)
 
+## Evaluation (20-question golden set, measured 2026-12-03)
+
+`eval/golden-20q.json` (18 answerable + 2 unanswerable), run with
+`PYTHONPATH=src .venv/bin/python eval/run_eval.py`, full report in
+`docs/eval-20q.md` (per-question scores + reasoning in
+`eval/results-20q.json`). Headline numbers at top_k=4,
+llama3.2:1b (Q8_0, temp 0):
+
+- Groundedness: **7/18 = 39%** fully correct (9/18 = 50% correct or
+  partially correct)
+- Refusal accuracy: **2/2 = 100%** (both unanswerable questions
+  correctly refused)
+- Hallucinations: **0/20** — every wrong answer was a refusal or a
+  wrong selection from real retrieved context, never an invented fact
+- Latency: mean 40.7s, p50 39.6s, p95 66.5s (1b CPU model on a loaded
+  dev VM; not a product benchmark)
+
+Main failure mode: false refusals — the 1b model refused 7 answerable
+questions, and in 5 of those the answer was in the retrieved context.
+A larger generation model is the biggest lever; see
+`docs/eval-20q.md` for the failure breakdown.
+
 ## Configuration
 
 All via env vars (see `src/sec_rag/config.py`): `SEC_RAG_EMBED_MODEL`,
